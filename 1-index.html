@@ -1,0 +1,569 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#0f766e">
+<title>برامج السيرفر — المرجع</title>
+<style>
+:root{
+  --bg:#f5f6f8;--card:#fff;--ink:#14181f;--muted:#5f6b7a;--line:#e3e7ec;
+  --brand:#0f766e;--ok:#06735b;--okbg:#e8f7f1;--gpl:#9a5b06;--gplbg:#fdf4e3;
+  --warn:#b3261e;--warnbg:#fdecea;
+}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font-size:16px;line-height:1.8;
+ font-family:"Noto Sans Arabic","Noto Kufi Arabic",system-ui,-apple-system,"Segoe UI",Tahoma,Arial,sans-serif}
+.wrap{max-width:880px;margin:0 auto;padding:0 12px 48px}
+header.top{background:linear-gradient(140deg,#0f766e 0%,#134e4a 100%);color:#fff;padding:26px 12px 20px}
+.hin{max-width:880px;margin:0 auto}
+.eyebrow{font-size:13px;letter-spacing:.5px;opacity:.85;margin:0 0 6px}
+h1{font-size:30px;line-height:1.3;margin:0 0 8px;font-weight:800}
+.sub{margin:0 0 14px;font-size:15px;opacity:.94;max-width:46ch}
+.chips{display:flex;flex-wrap:wrap;gap:6px}
+.chip{background:rgba(255,255,255,.16);border:1px solid rgba(255,255,255,.22);color:#fff;
+ border-radius:999px;padding:4px 11px;font-size:12.5px;white-space:nowrap}
+.panel{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:16px;margin:16px 0}
+.panel h2{font-size:19px;margin:0 0 10px}
+.panel p{margin:0 0 10px;color:var(--muted);font-size:14.5px}
+.legend{display:grid;gap:8px;margin-top:6px}
+.legend .row{display:flex;gap:10px;align-items:flex-start;font-size:14px;color:#374151}
+.legend .row .b{flex:0 0 auto;margin-top:3px}
+.b{display:inline-block;border-radius:999px;padding:2px 9px;font-size:11.5px;font-weight:700;white-space:nowrap;border:1px solid transparent}
+.b.ok{background:var(--okbg);color:var(--ok);border-color:#bfe8da}
+.b.gpl{background:var(--gplbg);color:var(--gpl);border-color:#f0dcb4}
+.b.warn{background:var(--warnbg);color:var(--warn);border-color:#f4c7c3}
+.b.gui{background:#eef2f7;color:#42536b;border-color:#dbe3ec;font-weight:600}
+.toolbar{position:sticky;top:0;z-index:20;background:rgba(245,246,248,.96);backdrop-filter:blur(6px);
+ padding:10px 0 8px;margin:8px -12px 0;border-bottom:1px solid var(--line)}
+.toolbar .inner{max-width:880px;margin:0 auto;padding:0 12px}
+#q{width:100%;padding:11px 14px;border-radius:12px;border:1px solid #cfd6de;background:#fff;font:inherit;font-size:15px;color:var(--ink)}
+#q:focus{outline:2px solid #99d3c9;outline-offset:1px;border-color:#7fc3b6}
+.nav{display:flex;gap:6px;overflow-x:auto;padding:9px 0 3px;scrollbar-width:none}
+.nav::-webkit-scrollbar{display:none}
+.nav a{flex:0 0 auto;font-size:13px;text-decoration:none;color:#0f5f58;background:#fff;border:1px solid var(--line);
+ border-radius:999px;padding:5px 11px;white-space:nowrap}
+.domain{margin-top:26px;scroll-margin-top:110px}
+.domain>h2{display:flex;align-items:center;gap:9px;font-size:21px;margin:0 0 4px}
+.domain>h2 .num{background:var(--brand);color:#fff;width:30px;height:30px;border-radius:9px;
+ display:inline-flex;align-items:center;justify-content:center;font-size:15px;font-weight:700;flex:0 0 auto}
+.domain>.intro{margin:0 0 12px;color:var(--muted);font-size:14px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:13px 14px;margin-bottom:10px}
+.ch{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap;margin-bottom:4px}
+.ch h3{margin:0;font-size:17px;font-weight:800;letter-spacing:.2px}
+.ch h3 .gui{margin-inline-start:6px;vertical-align:2px}
+.d{margin:0 0 9px;font-size:14.5px;color:#3c4653}
+.cmdwrap{position:relative;margin:0 0 6px}
+pre{margin:0;direction:ltr;text-align:left;unicode-bidi:isolate;background:#0f172a;color:#e6edf6;
+ border-radius:10px;padding:11px 12px 11px 68px;font-size:12.5px;line-height:1.7;
+ white-space:pre-wrap;overflow-wrap:anywhere;word-break:break-word;
+ font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,"DejaVu Sans Mono",monospace}
+pre code{white-space:inherit;font-family:inherit}
+.copy{position:absolute;top:7px;left:7px;min-width:54px;text-align:center;border:1px solid #33415c;background:#1e293b;color:#cbd5e1;
+ border-radius:8px;padding:3px 6px;font:inherit;font-size:11.5px;cursor:pointer}
+.copy:active{background:#334155}
+.copy.done{background:#0f766e;border-color:#0f766e;color:#fff}
+.note{margin:0;font-size:13px;color:var(--muted);padding-inline-start:14px;position:relative}
+.note:before{content:"•";position:absolute;inset-inline-start:0;color:#9aa6b4}
+.grp{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:6px 14px 14px;margin:14px 0}
+.grp h2{font-size:18px;margin:12px 0 8px}
+.caution li{margin-bottom:9px;font-size:14.5px;color:#3c4653}
+.caution b{color:var(--ink)}
+#none{display:none;text-align:center;color:var(--muted);padding:30px 10px;font-size:15px}
+footer{margin-top:26px;padding-top:14px;border-top:1px solid var(--line);color:var(--muted);font-size:12.5px;line-height:1.9}
+@media (max-width:400px){h1{font-size:26px}.card{padding:12px}.ch h3{font-size:16px}pre{font-size:12px}}
+@media print{
+ @page{size:A4;margin:11mm 10mm}
+ body{background:#fff;font-size:11.5px;line-height:1.6}
+ .toolbar,#none{display:none!important}
+ header.top{background:#0f766e!important;-webkit-print-color-adjust:exact;print-color-adjust:exact;
+  border-radius:0;padding:14px 12px}
+ .wrap{max-width:none;padding:0}
+ .card,.grp,.panel{break-inside:avoid;page-break-inside:avoid;border-color:#d5dbe3}
+ .domain{break-inside:auto}
+ .domain>h2{break-after:avoid}
+ .domain>.intro{break-after:avoid}
+ .copy{display:none!important}
+ pre{font-size:10.5px;line-height:1.55;padding:6px 8px 6px 8px;background:#111a2b!important;
+  -webkit-print-color-adjust:exact;print-color-adjust:exact}
+ .b,.chip{-webkit-print-color-adjust:exact;print-color-adjust:exact}
+ a{color:inherit;text-decoration:none}
+}
+</style>
+</head>
+<body>
+<header class="top"><div class="hin">
+<p class="eyebrow">مرجع سريع</p>
+<h1>برامج السيرفر</h1>
+<p class="sub">كل البرامج اللي هتنزل على سيرفر كود سبيسز، مقسمة بالمجالات، وكل واحد ووظيفته وأمره وترخيصه.</p>
+<div class="chips">
+<span class="chip">أوبنتو لينكس</span>
+<span class="chip">٢ كور</span>
+<span class="chip">٨ جيجا رام</span>
+<span class="chip">٣٢ جيجا مساحة</span>
+<span class="chip">٦٠ ساعة في الشهر</span>
+<span class="chip">من المتصفح على الموبايل</span>
+</div>
+</div></header>
+
+<main class="wrap">
+
+<section class="panel">
+<h2>اقرا ده الأول</h2>
+<p>أمرين قبل أي حاجة، وبعدهم كل الأوامر التانية تشتغل زي ما هي.</p>
+<div class="cmdwrap"><pre><code>sudo apt-get update</code></pre><button class="copy" type="button">نسخ</button></div>
+<div class="cmdwrap"><pre><code>python3 -m venv ~/venv</code></pre><button class="copy" type="button">نسخ</button></div>
+<div class="cmdwrap"><pre><code>source ~/venv/bin/activate</code></pre><button class="copy" type="button">نسخ</button></div>
+<p style="margin-top:10px">كل أوامر <b>pip</b> لازم تكون والـ venv شغال. هتلاقي <b>(venv)</b> مكتوبة في أول السطر.</p>
+<h2 style="margin-top:16px">الترخيص في سطر</h2>
+<div class="legend">
+<div class="row"><span class="b ok">مسموح تجاريًا</span><span>MIT وApache وBSD وملك عام: استخدمه في شغلك المدفوع عادي، مفيش شروط عليك.</span></div>
+<div class="row"><span class="b gpl">GPL / AGPL</span><span>مسموح تجاريًا برضه. القيد بيظهر بس لو عدّلت البرنامج نفسه ووزّعته، ساعتها الكود لازم يفضل مفتوح. المحتوى اللي بتعمله بالبرنامج مش داخل في الحكاية.</span></div>
+<div class="row"><span class="b warn">بحرص</span><span>فيه قيد أو الترخيص مش واضح. متستخدمهوش في حاجة تجارية قبل ما تتأكد.</span></div>
+</div>
+</section>
+
+<div class="toolbar"><div class="inner">
+<input id="q" type="search" placeholder="دور على برنامج… (مثال: ترجمة، PDF، صوت)" aria-label="بحث">
+<div class="nav"><a href="#d1">١ فيديو وصوت</a><a href="#d2">٢ صور</a><a href="#d3">٣ مستندات و OCR</a><a href="#d4">٤ إنترنت وشبكات</a><a href="#d5">٥ بيانات ورسوم</a><a href="#d6">٦ ويب</a><a href="#d7">٧ تفريغ صوت وترجمة</a><a href="#d8">٨ أتمتة</a></div>
+</div></div>
+
+<div id="none">مفيش برنامج بالاسم ده. جرب كلمة تانية.</div>
+
+<section class="domain" id="d1">
+<h2><span class="num">١</span>فيديو وصوت</h2>
+<p class="intro">المحرك اللي بيعمل كل حاجة في الفيديو: قص، ضغط، تحويل، صوت.</p>
+<article class="card" data-t="ffmpeg gpl / lgpl المحرك الأساسي للفيديو: قص، دمج، ضغط، تحويل صيغ، سحب الصوت، وعمل ثامبنيل. فيديو وصوت">
+<div class="ch"><h3>FFmpeg</h3><span class="b gpl">GPL / LGPL</span></div>
+<p class="d">المحرك الأساسي للفيديو: قص، دمج، ضغط، تحويل صيغ، سحب الصوت، وعمل ثامبنيل.</p>
+<div class="cmdwrap"><pre><code>sudo apt-get install -y ffmpeg</code></pre><button class="copy" type="button">نسخ</button></div>
+<p class="note">نسخة أوبنتو فيها libx264 فهي GPL. استخدامها في محتوى قناتك عادي، القيد بس لو عدّلت الكود ووزّعته.</p>
+</article>
+<article class="card" data-t="yt-dlp ملك عام (unlicense) بينزّل فيديو أو صوت من يوتيوب ومئات المواقع التانية. فيديو وصوت">
+<div class="ch"><h3>yt-dlp</h3><span class="b ok">ملك عام (Unlicense)</span></div>
+<p class="d">بينزّل فيديو أو صوت من يوتيوب ومئات المواقع التانية.</p>
+<div class="cmdwrap"><pre><code>pip install -U yt-dlp</code></pre><button class="copy" type="button">نسخ</button></div>
+<p class="note">الأداة نفسها حرة تمامًا. حقوق المحتوى اللي بتنزله وسياسة الموقع مسؤوليتك انت.</p>
+</article>
+<article class="card" data-t="demucs mit بيفصل الأغنية لمسارات منفصلة: غنا، درامز، باص، وباقي الآلات. فيديو وصوت">
+<div class="ch"><h3>Demucs</h3><span class="b ok">MIT</span></div>
+<p class="d">بيفصل الأغنية لمسارات منفصلة: غنا، درامز، باص، وباقي الآلات.</p>
+<div class="cmdwrap"><pre><code>pip install -U demucs</code></pre><button class="copy" type="button">نسخ</button></div>
+<p class="note">تقيل على المعالج: ٣ دقايق صوت ممكن تاخد ٥ لـ ١٠ دقايق.</p>
+</article>
+<article class="card" data-t="piper mit تعليق صوتي عربي وإنجليزي شغال من غير نت، من غير كوتا ومن غير علامة مائية. فيديو وصوت">
+<div class="ch"><h3>Piper</h3><span class="b ok">MIT</span></div>
+<p class="d">تعليق صوتي عربي وإنجليزي شغال من غير نت، من غير كوتا ومن غير علامة مائية.</p>
+<div class="cmdwrap"><pre><code>pip install piper-tts</code></pre><button class="copy" type="button">نسخ</button></div>
+<p class="note">بتحتاج تنزّل موديل الصوت العربي مرة واحدة (ar_JO-kareem). ده البديل النضيف لكوتا جوجل.</p>
+</article>
+<article class="card" data-t="espeak-ng gpl-3.0 صوت سريع جدًا لأي لغة، جودته أقل، بيتفع في التجارب والمسودات. فيديو وصوت">
+<div class="ch"><h3>espeak-ng</h3><span class="b gpl">GPL-3.0</span></div>
+<p class="d">صوت سريع جدًا لأي لغة، جودته أقل، بيتفع في التجارب والمسودات.</p>
+<div class="cmdwrap"><pre><code>sudo apt-get install -y espeak-ng</code></pre><button class="copy" type="button">نسخ</button></div>
+
+</article>
+<article class="card" data-t="ffsubsync mit بيظبط توقيت ملف الترجمة على الصوت أوتوماتيك. فيديو وصوت">
+<div class="ch"><h3>ffsubsync</h3><span class="b ok">MIT</span></div>
+<p class="d">بيظبط توقيت ملف الترجمة على الصوت أوتوماتيك.</p>
+<div class="cmdwrap"><pre><code>pip install -U ffsubsync</code></pre><button class="copy" type="button">نسخ</button></div>
+
+</article>
+</section>
+<section class="domain" id="d2">
+<h2><span class="num">٢</span>صور</h2>
+<p class="intro">من تحويل دفعة صور بأمر واحد، لحد الرسم والتعديل.</p>
+<article class="card" data-t="imagemagick رخصة imagemagick (شبه apache) تحويل وقص وضغط مئات الصور بأمر واحد، وتغيير مقاسات دفعة كاملة. صور">
+<div class="ch"><h3>ImageMagick</h3><span class="b ok">رخصة ImageMagick (شبه Apache)</span></div>
+<p class="d">تحويل وقص وضغط مئات الصور بأمر واحد، وتغيير مقاسات دفعة كاملة.</p>
+<div class="cmdwrap"><pre><code>sudo apt-get install -y imagemagick</code></pre><button class="copy" type="button">نسخ</button></div>
+
+</article>
+<article class="card" data-t="gimp gpl-3.0 تحرير صور متقدم بالطبقات، وسكربتات دفعة من الأمر. صور">
+<div class="ch"><h3>GIMP</h3><span class="b gpl">GPL-3.0</span></div>
+<p class="d">تحرير صور متقدم بالطبقات، وسكربتات دفعة من الأمر.</p>
+<div class="cmdwrap"><pre><code>sudo apt-get install -y gimp</code></pre><button class="copy" type="button">نسخ</button></div>
+<p class="note">واجهة رسومية: محتاجة شاشة (VNC) عشان تفتح، مش هتشتغل من المتصفح على طول.</p>
+</article>
+<article class="card" data-t="krita gpl-3.0 رسم وديجيتال وأنيميشن ثنائي الأبعاد. صور">
+<div class="ch"><h3>Krita <span class="b gui">واجهة رسومية</span></h3><span class="b gpl">GPL-3.0</span></div>
+<p class="d">رسم وديجيتال وأنيميشن ثنائي الأبعاد.</p>
+<div class="cmdwrap"><pre><code>sudo apt-get install -y krita</code></pre><button class="copy" type="button">نسخ</button></div>
+
+</article>
+<article class="card" data-t="inkscape gpl-2.0 فيكتور svg: تعديل الشعارات، وتصدير png بأي مقاس من الأمر. صور">
+<div class="ch"><h3>Inkscape</h3><span class="b gpl">GPL-2.0</span></div>
+<p class="d">فيكتور SVG: تعديل الشعارات، وتصدير PNG بأي مقاس من الأمر.</p>
+<div class="cmdwrap"><pre><code>sudo apt-get install -y inkscape</code></pre><button class="copy" type="button">نسخ</button></div>
+<p class="note">التصدير من غير واجهة شغال: inkscape -w 1920 -h 1080 in.svg -o out.png</p>
+</article>
+<article class="card" data-t="rembg mit بيشيل خلفية الصور ويطلّعها png شفافة. صور">
+<div class="ch"><h3>rembg</h3><span class="b ok">MIT</span></div>
+<p class="d">بيشيل خلفية الصور ويطلّعها PNG شفافة.</p>
+<div class="cmdwrap"><pre><code>pip install &quot;rembg[cli]&quot;</code></pre><button class="copy" type="button">نسخ</button></div>
+<p class="note">بينزّل موديل أول مرة، حوالي ١٧٠ ميجا.</p>
+</article>
+<article class="card" data-t="real-esrgan bsd-3 بيكبّر الصور ويحسّن جودتها من غير ما تبهت. صور">
+<div class="ch"><h3>Real-ESRGAN</h3><span class="b ok">BSD-3</span></div>
+<p class="d">بيكبّر الصور ويحسّن جودتها من غير ما تبهت.</p>
+<div class="cmdwrap"><pre><code>pip install realesrgan</code></pre><button class="copy" type="button">نسخ</button></div>
+<p class="note">بيحتاج torch وحجمه كبير، نزّله بس لو محتاجه فعلاً.</p>
+</article>
+<article class="card" data-t="darktable gpl-3.0 معالجة صور raw من الكاميرا وتصدير دفعة. صور">
+<div class="ch"><h3>darktable <span class="b gui">واجهة رسومية</span></h3><span class="b gpl">GPL-3.0</span></div>
+<p class="d">معالجة صور RAW من الكاميرا وتصدير دفعة.</p>
+<div class="cmdwrap"><pre><code>sudo apt-get install -y darktable</code></pre><button class="copy" type="button">نسخ</button></div>
+
+</article>
+</section>
+<section class="domain" id="d3">
+<h2><span class="num">٣</span>مستندات و OCR</h2>
+<p class="intro">قراءة النص من الصور، وتحويل الملفات، وتنضيف الـ PDF.</p>
+<article class="card" data-t="tesseract apache-2.0 بيقرا النص من الصور والمسح الضوئي، عربي وإنجليزي. مستندات و ocr">
+<div class="ch"><h3>Tesseract</h3><span class="b ok">Apache-2.0</span></div>
+<p class="d">بيقرا النص من الصور والمسح الضوئي، عربي وإنجليزي.</p>
+<div class="cmdwrap"><pre><code>sudo apt-get install -y tesseract-ocr tesseract-ocr-ara tesseract-ocr-eng</code></pre><button class="copy" type="button">نسخ</button></div>
+<p class="note">الأمر: tesseract img.png out -l ara+eng</p>
+</article>
+<article class="card" data-t="ocrmypdf mpl-2.0 بيحوّل pdf ممسوح لـ pdf النص فيه قابل للبحث والنسخ. مستندات و ocr">
+<div class="ch"><h3>OCRmyPDF</h3><span class="b ok">MPL-2.0</span></div>
+<p class="d">بيحوّل PDF ممسوح لـ PDF النص فيه قابل للبحث والنسخ.</p>
+<div class="cmdwrap"><pre><code>pip install -U ocrmypdf</code></pre><button class="copy" type="button">نسخ</button></div>
+<p class="note">بينزّل ghostscript كتبعية (AGPL). استخدامه جوه السيرفر عادي، القيد بس لو وزّعت نسخة معدلة منه.</p>
+</article>
+<article class="card" data-t="qpdf apache-2.0 دمج وفصل وتشفير وضغط ملفات pdf. مستندات و ocr">
+<div class="ch"><h3>qpdf</h3><span class="b ok">Apache-2.0</span></div>
+<p class="d">دمج وفصل وتشفير وضغط ملفات PDF.</p>
+<div class="cmdwrap"><pre><code>sudo apt-get install -y qpdf</code></pre><button class="copy" type="button">نسخ</button></div>
+
+</article>
+<article class="card" data-t="libreoffice mpl-2.0 تحويل word وexcel وpowerpoint لـ pdf من الأمر. مستندات و ocr">
+<div class="ch"><h3>LibreOffice</h3><span class="b ok">MPL-2.0</span></div>
+<p class="d">تحويل Word وExcel وPowerPoint لـ PDF من الأمر.</p>
+<div class="cmdwrap"><pre><code>sudo apt-get install -y libreoffice</code></pre><button class="copy" type="button">نسخ</button></div>
+<p class="note">الأمر: soffice --headless --convert-to pdf file.docx — تقيل في المساحة، حوالي ٧٠٠ ميجا.</p>
+</article>
+<article class="card" data-t="pandoc gpl-2.0 تحويل بين markdown وword وhtml وepub بأمر واحد. مستندات و ocr">
+<div class="ch"><h3>Pandoc</h3><span class="b gpl">GPL-2.0</span></div>
+<p class="d">تحويل بين Markdown وWord وHTML وePub بأمر واحد.</p>
+<div class="cmdwrap"><pre><code>sudo apt-get install -y pandoc</code></pre><button class="copy" type="button">نسخ</button></div>
+
+</article>
+<article class="card" data-t="calibre gpl-3.0 تحويل كتب epub وmobi وpdf وبناء مكتبة. مستندات و ocr">
+<div class="ch"><h3>Calibre</h3><span class="b gpl">GPL-3.0</span></div>
+<p class="d">تحويل كتب epub وmobi وpdf وبناء مكتبة.</p>
+<div class="cmdwrap"><pre><code>sudo apt-get install -y calibre</code></pre><button class="copy" type="button">نسخ</button></div>
+
+</article>
+<article class="card" data-t="pdftotext (poppler) gpl-2.0 بيسحب النص من أي pdf بسرعة. مستندات و ocr">
+<div class="ch"><h3>pdftotext (Poppler)</h3><span class="b gpl">GPL-2.0</span></div>
+<p class="d">بيسحب النص من أي PDF بسرعة.</p>
+<div class="cmdwrap"><pre><code>sudo apt-get install -y poppler-utils</code></pre><button class="copy" type="button">نسخ</button></div>
+
+</article>
+</section>
+<section class="domain" id="d4">
+<h2><span class="num">٤</span>إنترنت وشبكات</h2>
+<p class="intro">تنزيل، اتصال، مراقبة، وفحص.</p>
+<article class="card" data-t="curl رخصة curl (شبه mit) طلبات http: تنزيل، رفع، وتجربة أي api. إنترنت وشبكات">
+<div class="ch"><h3>curl</h3><span class="b ok">رخصة curl (شبه MIT)</span></div>
+<p class="d">طلبات HTTP: تنزيل، رفع، وتجربة أي API.</p>
+<div class="cmdwrap"><pre><code>sudo apt-get install -y curl</code></pre><button class="copy" type="button">نسخ</button></div>
+
+</article>
+<article class="card" data-t="wget gpl-3.0 تنزيل ملفات ونسخ موقع كامل للقراءة من غير نت. إنترنت وشبكات">
+<div class="ch"><h3>wget</h3><span class="b gpl">GPL-3.0</span></div>
+<p class="d">تنزيل ملفات ونسخ موقع كامل للقراءة من غير نت.</p>
+<div class="cmdwrap"><pre><code>sudo apt-get install -y wget</code></pre><button class="copy" type="button">نسخ</button></div>
+
+</article>
+<article class="card" data-t="aria2 gpl-2.0 تنزيل سريع بعدة اتصالات في نفس الوقت. إنترنت وشبكات">
+<div class="ch"><h3>aria2</h3><span class="b gpl">GPL-2.0</span></div>
+<p class="d">تنزيل سريع بعدة اتصالات في نفس الوقت.</p>
+<div class="cmdwrap"><pre><code>sudo apt-get install -y aria2</code></pre><button class="copy" type="button">نسخ</button></div>
+
+</article>
+<article class="card" data-t="tmux isc جلسة تفضل شغالة لو النت فصل أو قفلت المتصفح. أهم أداة على السيرفر. إنترنت وشبكات">
+<div class="ch"><h3>tmux</h3><span class="b ok">ISC</span></div>
+<p class="d">جلسة تفضل شغالة لو النت فصل أو قفلت المتصفح. أهم أداة على السيرفر.</p>
+<div class="cmdwrap"><pre><code>sudo apt-get install -y tmux</code></pre><button class="copy" type="button">نسخ</button></div>
+<p class="note">ابدأ tmux، سيب شغلك جواه، وارجع بـ tmux attach.</p>
+</article>
+<article class="card" data-t="nmap npsl فحص المنافذ والأجهزة على شبكة. إنترنت وشبكات">
+<div class="ch"><h3>nmap</h3><span class="b warn">NPSL</span></div>
+<p class="d">فحص المنافذ والأجهزة على شبكة.</p>
+<div class="cmdwrap"><pre><code>sudo apt-get install -y nmap</code></pre><button class="copy" type="button">نسخ</button></div>
+<p class="note">الاستخدام الشخصي مجاني. تحطّه جوه منتج تجاري أو توزّعه ممنوع من غير ترخيص من المشروع.</p>
+</article>
+<article class="card" data-t="tcpdump bsd تسجيل وتحليل ترافيك الشبكة. إنترنت وشبكات">
+<div class="ch"><h3>tcpdump</h3><span class="b ok">BSD</span></div>
+<p class="d">تسجيل وتحليل ترافيك الشبكة.</p>
+<div class="cmdwrap"><pre><code>sudo apt-get install -y tcpdump</code></pre><button class="copy" type="button">نسخ</button></div>
+
+</article>
+<article class="card" data-t="tshark (wireshark) gpl-2.0 تحليل باكيتات بعمق وتصدير النتايج. إنترنت وشبكات">
+<div class="ch"><h3>tshark (Wireshark)</h3><span class="b gpl">GPL-2.0</span></div>
+<p class="d">تحليل باكيتات بعمق وتصدير النتايج.</p>
+<div class="cmdwrap"><pre><code>sudo apt-get install -y tshark</code></pre><button class="copy" type="button">نسخ</button></div>
+
+</article>
+<article class="card" data-t="nginx bsd-2 سيرفر ويب محلي أو ستاتيك تعرض بيه شغلك على لينك. إنترنت وشبكات">
+<div class="ch"><h3>nginx</h3><span class="b ok">BSD-2</span></div>
+<p class="d">سيرفر ويب محلي أو ستاتيك تعرض بيه شغلك على لينك.</p>
+<div class="cmdwrap"><pre><code>sudo apt-get install -y nginx</code></pre><button class="copy" type="button">نسخ</button></div>
+
+</article>
+<article class="card" data-t="openssl apache-2.0 تشفير، توليد شهادات، وفحص اتصالات ssl. إنترنت وشبكات">
+<div class="ch"><h3>openssl</h3><span class="b ok">Apache-2.0</span></div>
+<p class="d">تشفير، توليد شهادات، وفحص اتصالات SSL.</p>
+<div class="cmdwrap"><pre><code>sudo apt-get install -y openssl</code></pre><button class="copy" type="button">نسخ</button></div>
+
+</article>
+</section>
+<section class="domain" id="d5">
+<h2><span class="num">٥</span>بيانات ورسوم</h2>
+<p class="intro">جداول، SQL، ورسوم بيانية من غير أي اشتراك.</p>
+<article class="card" data-t="pandas bsd-3 جداول وتحليل بيانات: قراءة csv وexcel، فلترة، وتجميع. بيانات ورسوم">
+<div class="ch"><h3>pandas</h3><span class="b ok">BSD-3</span></div>
+<p class="d">جداول وتحليل بيانات: قراءة CSV وExcel، فلترة، وتجميع.</p>
+<div class="cmdwrap"><pre><code>pip install -U pandas</code></pre><button class="copy" type="button">نسخ</button></div>
+
+</article>
+<article class="card" data-t="numpy bsd-3 حسابات المصفوفات والأرقام، أساس كل حاجة تحليلية. بيانات ورسوم">
+<div class="ch"><h3>NumPy</h3><span class="b ok">BSD-3</span></div>
+<p class="d">حسابات المصفوفات والأرقام، أساس كل حاجة تحليلية.</p>
+<div class="cmdwrap"><pre><code>pip install -U numpy</code></pre><button class="copy" type="button">نسخ</button></div>
+
+</article>
+<article class="card" data-t="matplotlib رخصة matplotlib (شبه bsd) رسوم بيانية ومخططات تطلعها صورة png. بيانات ورسوم">
+<div class="ch"><h3>Matplotlib</h3><span class="b ok">رخصة Matplotlib (شبه BSD)</span></div>
+<p class="d">رسوم بيانية ومخططات تطلعها صورة PNG.</p>
+<div class="cmdwrap"><pre><code>pip install -U matplotlib</code></pre><button class="copy" type="button">نسخ</button></div>
+<p class="note">العربي محتاج ضبط اتجاه النص. نزّل خط عربي الأول: sudo apt-get install -y fonts-noto-core</p>
+</article>
+<article class="card" data-t="duckdb mit sql سريع على ملفات csv وparquet من غير سيرفر قاعدة بيانات. بيانات ورسوم">
+<div class="ch"><h3>DuckDB</h3><span class="b ok">MIT</span></div>
+<p class="d">SQL سريع على ملفات CSV وParquet من غير سيرفر قاعدة بيانات.</p>
+<div class="cmdwrap"><pre><code>pip install -U duckdb</code></pre><button class="copy" type="button">نسخ</button></div>
+
+</article>
+<article class="card" data-t="sqlite ملك عام قاعدة بيانات في ملف واحد، ومدمجة في بايثون أصلاً. بيانات ورسوم">
+<div class="ch"><h3>SQLite</h3><span class="b ok">ملك عام</span></div>
+<p class="d">قاعدة بيانات في ملف واحد، ومدمجة في بايثون أصلاً.</p>
+<div class="cmdwrap"><pre><code>sudo apt-get install -y sqlite3</code></pre><button class="copy" type="button">نسخ</button></div>
+
+</article>
+<article class="card" data-t="graphviz epl-2.0 مخططات وflowcharts من نص بسيط. بيانات ورسوم">
+<div class="ch"><h3>Graphviz</h3><span class="b ok">EPL-2.0</span></div>
+<p class="d">مخططات وflowcharts من نص بسيط.</p>
+<div class="cmdwrap"><pre><code>sudo apt-get install -y graphviz</code></pre><button class="copy" type="button">نسخ</button></div>
+
+</article>
+<article class="card" data-t="jupyter bsd-3 نوت بوك في المتصفح: كود ونتايج ونصوص في صفحة واحدة. بيانات ورسوم">
+<div class="ch"><h3>Jupyter</h3><span class="b ok">BSD-3</span></div>
+<p class="d">نوت بوك في المتصفح: كود ونتايج ونصوص في صفحة واحدة.</p>
+<div class="cmdwrap"><pre><code>pip install -U notebook</code></pre><button class="copy" type="button">نسخ</button></div>
+<p class="note">تفتحه من تبويب Ports في كود سبيسز.</p>
+</article>
+<article class="card" data-t="qgis gpl-2.0 خرائط ونظم معلومات جغرافية. بيانات ورسوم">
+<div class="ch"><h3>QGIS <span class="b gui">واجهة رسومية</span></h3><span class="b gpl">GPL-2.0</span></div>
+<p class="d">خرائط ونظم معلومات جغرافية.</p>
+<div class="cmdwrap"><pre><code>sudo apt-get install -y qgis</code></pre><button class="copy" type="button">نسخ</button></div>
+<p class="note">الحزمة تقيلة، أكثر من جيجا. نزّلها بس لو هتشتغل على خرائط.</p>
+</article>
+</section>
+<section class="domain" id="d6">
+<h2><span class="num">٦</span>ويب</h2>
+<p class="intro">بناء موقع، سحب بيانات، وتحكم في متصفح من الأمر.</p>
+<article class="card" data-t="hugo apache-2.0 بيبني موقع ساكن كامل من ملفات markdown في ثواني. ويب">
+<div class="ch"><h3>Hugo</h3><span class="b ok">Apache-2.0</span></div>
+<p class="d">بيبني موقع ساكن كامل من ملفات Markdown في ثواني.</p>
+<div class="cmdwrap"><pre><code>sudo apt-get install -y hugo</code></pre><button class="copy" type="button">نسخ</button></div>
+
+</article>
+<article class="card" data-t="requests apache-2.0 طلبات http من بايثون: تنزيل صفحة أو نداء api. ويب">
+<div class="ch"><h3>requests</h3><span class="b ok">Apache-2.0</span></div>
+<p class="d">طلبات HTTP من بايثون: تنزيل صفحة أو نداء API.</p>
+<div class="cmdwrap"><pre><code>pip install -U requests</code></pre><button class="copy" type="button">نسخ</button></div>
+
+</article>
+<article class="card" data-t="scrapy bsd-3 زحف منظم على موقع كامل واستخراج بيانات في ملف. ويب">
+<div class="ch"><h3>Scrapy</h3><span class="b ok">BSD-3</span></div>
+<p class="d">زحف منظم على موقع كامل واستخراج بيانات في ملف.</p>
+<div class="cmdwrap"><pre><code>pip install -U scrapy</code></pre><button class="copy" type="button">نسخ</button></div>
+
+</article>
+<article class="card" data-t="playwright apache-2.0 متصفح آلي: يفتح الصفحة، يدوس زرار، ياخد سكرين شوت. للصفحات اللي بتشتغل بجافاسكريبت. ويب">
+<div class="ch"><h3>Playwright</h3><span class="b ok">Apache-2.0</span></div>
+<p class="d">متصفح آلي: يفتح الصفحة، يدوس زرار، ياخد سكرين شوت. للصفحات اللي بتشتغل بجافاسكريبت.</p>
+<div class="cmdwrap"><pre><code>pip install -U playwright &amp;&amp; playwright install chromium</code></pre><button class="copy" type="button">نسخ</button></div>
+<p class="note">بينزّل متصفح كامل، حوالي ٢٠٠ ميجا.</p>
+</article>
+<article class="card" data-t="node.js + npm mit مثبت جاهز على كود سبيسز، لأي أداة مكتوبة بجافاسكريبت. ويب">
+<div class="ch"><h3>Node.js + npm</h3><span class="b ok">MIT</span></div>
+<p class="d">مثبت جاهز على كود سبيسز، لأي أداة مكتوبة بجافاسكريبت.</p>
+<div class="cmdwrap"><pre><code>node -v &amp;&amp; npm -v</code></pre><button class="copy" type="button">نسخ</button></div>
+
+</article>
+<article class="card" data-t="سيرفر بايثون المدمج مدمج في بايثون سيرفر بسيط يعرض مجلد على لينك، من غير أي تثبيت. ويب">
+<div class="ch"><h3>سيرفر بايثون المدمج</h3><span class="b ok">مدمج في بايثون</span></div>
+<p class="d">سيرفر بسيط يعرض مجلد على لينك، من غير أي تثبيت.</p>
+<div class="cmdwrap"><pre><code>python3 -m http.server 8000</code></pre><button class="copy" type="button">نسخ</button></div>
+
+</article>
+</section>
+<section class="domain" id="d7">
+<h2><span class="num">٧</span>تفريغ صوت وترجمة</h2>
+<p class="intro">الكلام لكتابة، والترجمة، وتوقيت الترجمة على الصوت.</p>
+<article class="card" data-t="whisper mit تفريغ صوتي لأكثر من ٩٠ لغة وترجمة للإنجليزي. تفريغ صوت وترجمة">
+<div class="ch"><h3>Whisper</h3><span class="b ok">MIT</span></div>
+<p class="d">تفريغ صوتي لأكثر من ٩٠ لغة وترجمة للإنجليزي.</p>
+<div class="cmdwrap"><pre><code>pip install -U openai-whisper</code></pre><button class="copy" type="button">نسخ</button></div>
+<p class="note">من غير كارت جرافيك استخدم موديل small أو medium، مش large.</p>
+</article>
+<article class="card" data-t="faster-whisper mit نفس دقة whisper بس أسرع حوالي ٤ مرات وأخف على الرام. تفريغ صوت وترجمة">
+<div class="ch"><h3>faster-whisper</h3><span class="b ok">MIT</span></div>
+<p class="d">نفس دقة Whisper بس أسرع حوالي ٤ مرات وأخف على الرام.</p>
+<div class="cmdwrap"><pre><code>pip install -U faster-whisper</code></pre><button class="copy" type="button">نسخ</button></div>
+<p class="note">ده اللي أنصح بيه على السيرفر.</p>
+</article>
+<article class="card" data-t="whisper.cpp mit نسخة c++ خفيفة وسريعة على المعالج لوحده. تفريغ صوت وترجمة">
+<div class="ch"><h3>whisper.cpp</h3><span class="b ok">MIT</span></div>
+<p class="d">نسخة C++ خفيفة وسريعة على المعالج لوحده.</p>
+<div class="cmdwrap"><pre><code>git clone https://github.com/ggerganov/whisper.cpp
+cd whisper.cpp &amp;&amp; make</code></pre><button class="copy" type="button">نسخ</button></div>
+
+</article>
+<article class="card" data-t="whisperx bsd-2 تفريغ بتوقيت لكل كلمة، مظبوط للترجمة. تفريغ صوت وترجمة">
+<div class="ch"><h3>WhisperX</h3><span class="b ok">BSD-2</span></div>
+<p class="d">تفريغ بتوقيت لكل كلمة، مظبوط للترجمة.</p>
+<div class="cmdwrap"><pre><code>pip install -U whisperx</code></pre><button class="copy" type="button">نسخ</button></div>
+<p class="note">بيحتاج موديل محاذاة إضافي، وتقيل على الرام.</p>
+</article>
+<article class="card" data-t="argos translate mit ترجمة كاملة من غير نت بين عشرات اللغات، عربي داخل. تفريغ صوت وترجمة">
+<div class="ch"><h3>Argos Translate</h3><span class="b ok">MIT</span></div>
+<p class="d">ترجمة كاملة من غير نت بين عشرات اللغات، عربي داخل.</p>
+<div class="cmdwrap"><pre><code>pip install -U argostranslate</code></pre><button class="copy" type="button">نسخ</button></div>
+
+</article>
+<article class="card" data-t="libretranslate agpl-3.0 سيرفر ترجمة محلي بواجهة في المتصفح. تفريغ صوت وترجمة">
+<div class="ch"><h3>LibreTranslate</h3><span class="b gpl">AGPL-3.0</span></div>
+<p class="d">سيرفر ترجمة محلي بواجهة في المتصفح.</p>
+<div class="cmdwrap"><pre><code>pip install -U libretranslate &amp;&amp; libretranslate</code></pre><button class="copy" type="button">نسخ</button></div>
+<p class="note">AGPL: لو عدّلته ووزّعته، الكود لازم يفضل مفتوح.</p>
+</article>
+<article class="card" data-t="aeneas agpl-3.0 بيزامن نص مكتوب مع ملف صوت، وبيطلع توقيت لكل جملة. تفريغ صوت وترجمة">
+<div class="ch"><h3>Aeneas</h3><span class="b gpl">AGPL-3.0</span></div>
+<p class="d">بيزامن نص مكتوب مع ملف صوت، وبيطلع توقيت لكل جملة.</p>
+<div class="cmdwrap"><pre><code>pip install -U aeneas</code></pre><button class="copy" type="button">نسخ</button></div>
+
+</article>
+</section>
+<section class="domain" id="d8">
+<h2><span class="num">٨</span>أتمتة</h2>
+<p class="intro">تشغيل الشغل لوحده في الوقت اللي تحبه.</p>
+<article class="card" data-t="cron gpl-2.0 بيشغّل أي أمر في وقت محدد، كل يوم أو كل ساعة. أتمتة">
+<div class="ch"><h3>cron</h3><span class="b gpl">GPL-2.0</span></div>
+<p class="d">بيشغّل أي أمر في وقت محدد، كل يوم أو كل ساعة.</p>
+<div class="cmdwrap"><pre><code>sudo apt-get install -y cron</code></pre><button class="copy" type="button">نسخ</button></div>
+
+</article>
+<article class="card" data-t="make gpl-3.0 بيشغّل خطوات مشروعك بالترتيب بأمر واحد. أتمتة">
+<div class="ch"><h3>make</h3><span class="b gpl">GPL-3.0</span></div>
+<p class="d">بيشغّل خطوات مشروعك بالترتيب بأمر واحد.</p>
+<div class="cmdwrap"><pre><code>sudo apt-get install -y make</code></pre><button class="copy" type="button">نسخ</button></div>
+
+</article>
+<article class="card" data-t="inotify-tools gpl-2.0 بيراقب مجلد ويتصرف أول ما ملف جديد ينزل. أتمتة">
+<div class="ch"><h3>inotify-tools</h3><span class="b gpl">GPL-2.0</span></div>
+<p class="d">بيراقب مجلد ويتصرف أول ما ملف جديد ينزل.</p>
+<div class="cmdwrap"><pre><code>sudo apt-get install -y inotify-tools</code></pre><button class="copy" type="button">نسخ</button></div>
+
+</article>
+<article class="card" data-t="jq mit بيقرا ويعدّل json من الأمر، أساس أي أتمتة مع apis. أتمتة">
+<div class="ch"><h3>jq</h3><span class="b ok">MIT</span></div>
+<p class="d">بيقرا ويعدّل JSON من الأمر، أساس أي أتمتة مع APIs.</p>
+<div class="cmdwrap"><pre><code>sudo apt-get install -y jq</code></pre><button class="copy" type="button">نسخ</button></div>
+
+</article>
+<article class="card" data-t="age bsd-3 تشفير ملفات بسيط للملفات الحساسة. أتمتة">
+<div class="ch"><h3>age</h3><span class="b ok">BSD-3</span></div>
+<p class="d">تشفير ملفات بسيط للملفات الحساسة.</p>
+<div class="cmdwrap"><pre><code>sudo apt-get install -y age</code></pre><button class="copy" type="button">نسخ</button></div>
+
+</article>
+</section>
+
+<div class="grp">
+<h2>الحزمة الأساسية — أمر واحد</h2>
+<p class="d">بينزّل أغلب اللي فوق مرة واحدة. خد وقتك، التحميل بياخد شوية.</p>
+<div class="cmdwrap"><pre><code>sudo apt-get install -y ffmpeg imagemagick tesseract-ocr tesseract-ocr-ara poppler-utils qpdf pandoc libreoffice curl wget aria2 tmux nmap tcpdump tshark nginx openssl sqlite3 graphviz jq age make inotify-tools cron hugo espeak-ng fonts-noto-core</code></pre><button class="copy" type="button">نسخ</button></div>
+<div class="cmdwrap"><pre><code>pip install -U yt-dlp demucs piper-tts ffsubsync pandas numpy matplotlib duckdb notebook requests scrapy ocrmypdf faster-whisper argostranslate</code></pre><button class="copy" type="button">نسخ</button></div>
+<p class="note">الحزمة دي لوحدها بتاخد حوالي ٤ لـ ٦ جيجا من ٣٢ جيجا. التقيلة اختيارية: GIMP وKrita وQGIS وLibreOffice وCalibre وReal-ESRGAN.</p>
+</div>
+
+<div class="grp">
+<h2>بحرص — متحطهاش قبل ما تتأكد</h2>
+<ul class="caution">
+<li><b>edge-tts</b> — ترخيصه على GitHub مش واضح، وبيستخدم خدمة مايكروسوفت أونلاين اللي سياستها مش مكتوب فيها استخدام تجاري. البديل النضيف: Piper.</li>
+<li><b>Ghostscript (AGPL)</b> — بينزل لوحده كتبعية مع OCRmyPDF. استخدامه جوه السيرفر عادي، بس أي تعديل عليه وانت بتوزّعه لازم يبقى مفتوح.</li>
+<li><b>أدوات الذكاء الاصطناعي المجانية</b> — من اللي جربناه ٣٠ نوفمبر: Qwen Chat شروطه غير تجارية، Krea ترخيصه شخصي، Leonardo المجاني حقوقه محفوظة. المسموح تجاريًا من غير كارت: AI Horde وEasyVoice وACE Music.</li>
+<li><b>موديلات فيديو AI</b> — النسخ المفتوحة زي Wan وHunyuanVideo محتاجة كارت جرافيك ٢٤ جيجا، والسيرفر من غير كارت. لو احتجت فيديو AI يبقى من خدمة أونلاين، مش من السيرفر.</li>
+</ul>
+</div>
+
+<div class="grp">
+<h2>حاجات تخص السيرفر نفسه</h2>
+<ul class="caution">
+<li><b>٦٠ ساعة في الشهر بس.</b> السيرفر بيقفل لوحده بعد نص ساعة سكوت، والملفات بتفضل زي ما هي ويرجع يكمّل من مكانه.</li>
+<li><b>من غير كارت جرافيك.</b> أي حاجة معتمدة على GPU هتكون بطيئة أو مش هتشتغل: موديلات التفريغ الكبيرة، توليد الصور، توليد الفيديو.</li>
+<li><b>شغلك في tmux.</b> لو النت فصل وانت شغال من غير tmux، الأمر بيتوقف.</li>
+</ul>
+</div>
+
+<footer>
+اتعمل ٦ ديسمبر ٢٠٢٦. الترخيص مأخوذ من صفحة كل مشروع الرسمية. لو مشروع غيّر ترخيصه بعد كده، راجع صفحته قبل أي استخدام تجاري.
+</footer>
+</main>
+
+<script>
+(function(){
+  var q=document.getElementById("q"),none=document.getElementById("none");
+  function run(){
+    var v=q.value.trim().toLowerCase(),shown=0;
+    document.querySelectorAll(".domain").forEach(function(sec){
+      var c=0;
+      sec.querySelectorAll(".card").forEach(function(card){
+        var hit=!v||card.dataset.t.indexOf(v)>-1;
+        card.style.display=hit?"":"none";
+        if(hit)c++;
+      });
+      sec.style.display=c?"":"none";
+      shown+=c;
+    });
+    none.style.display=(v&&!shown)?"block":"none";
+  }
+  q.addEventListener("input",run);
+  document.querySelectorAll(".copy").forEach(function(btn){
+    btn.addEventListener("click",function(){
+      var code=btn.parentNode.querySelector("code").innerText;
+      var done=function(){
+        btn.textContent="تم ✓";btn.classList.add("done");
+        setTimeout(function(){btn.textContent="نسخ";btn.classList.remove("done");},1400);
+      };
+      if(navigator.clipboard&&navigator.clipboard.writeText){
+        navigator.clipboard.writeText(code).then(done,function(){fallback(code,done);});
+      }else{fallback(code,done);}
+    });
+  });
+  function fallback(t,done){
+    var ta=document.createElement("textarea");ta.value=t;ta.setAttribute("readonly","");
+    ta.style.position="fixed";ta.style.top="-1000px";document.body.appendChild(ta);
+    ta.select();try{document.execCommand("copy");done();}catch(e){}
+    document.body.removeChild(ta);
+  }
+})();
+</script>
+</body>
+</html>
